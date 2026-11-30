@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>S-MRKT — Telegram Gifts</title>
+<style>
+:root{color-scheme:dark;--bg:#111214;--panel:#1b1c20;--panel2:#25262b;--muted:#92949e;--line:#2b2d33;--accent:#54d6df;--white:#f4f5f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}
+.top{position:sticky;top:0;z-index:5;background:#141518ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:18px 22px}.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:25px;font-weight:900;letter-spacing:1.5px}.logo span{color:var(--accent)}.tag{color:var(--muted);font-size:12px;margin-top:3px}.pill{background:var(--panel2);padding:11px 15px;border-radius:13px}
+main{max-width:1120px;margin:auto;padding:26px 22px 100px}.hero{padding:25px 0 22px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,48px);margin:10px 0 8px;letter-spacing:-1.5px}.hero p{color:var(--muted);margin:0;max-width:560px;line-height:1.6}
+.toolbar{display:flex;gap:10px;margin:22px 0 14px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:var(--white);outline:none}.search:focus{border-color:var(--accent)}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:12px}.filter{white-space:nowrap;background:var(--panel);border:1px solid var(--line);padding:9px 14px;border-radius:999px;color:#c4c6ce}.filter.active{background:#183236;border-color:#2c747a;color:var(--accent)}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:13px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#555963}.art{height:185px;display:grid;place-items:center;position:relative;overflow:hidden}.art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 24px #ffffff09,0 0 0 48px #ffffff06}.gift{font-size:84px;filter:drop-shadow(0 12px 12px #0005);z-index:1}.owned{position:absolute;top:12px;left:12px;background:#17191bc9;padding:5px 9px;border-radius:8px;font-size:11px;color:#d4d7dd}.details{padding:14px}.name{font-size:17px;font-weight:700}.serial{font-size:12px;color:var(--muted);margin-top:4px}.bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}.price{font-weight:800}.unit{font-size:11px;color:var(--muted);font-weight:500;margin-left:4px}.add{background:var(--panel2);padding:9px 12px;border-radius:10px}.add:hover{background:#34363e}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:55px 15px;background:var(--panel);border-radius:16px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#17181cf2;border-top:1px solid var(--line);z-index:6}.nav{max-width:600px;margin:auto;display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}.nav button{background:none;color:var(--muted);font-size:12px;display:grid;gap:4px;justify-items:center}.nav button strong{font-size:21px;font-weight:500}.nav button.active{color:var(--accent)}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#30343a;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.toast.show{opacity:1}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:160px}}
+@media(max-width:600px){.wrap,main{padding-left:15px;padding-right:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.art{height:145px}.gift{font-size:70px}.hero{padding-top:20px}.hero p{font-size:14px}.meta{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand"><div><div class="logo">S<span>-</span>MRKT</div><div class="tag">TELEGRAM GIFT MARKET · DEMO</div></div><button class="pill" id="cartTop">🛒 <b id="cartCount">0</b></button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">COLLECTIBLE GIFTS</div><h1>Найди свой подарок.</h1><p>Каталог коллекционных Telegram-подарков в одном месте. Сейчас это демонстрационный макет — товары и цены вымышленные.</p></section>
+<div class="toolbar"><input class="search" id="search" placeholder="⌕  Поиск по названию или номеру..." aria-label="Поиск подарков"><button class="pill" id="sort">↕ Сначала новые</button></div>
+<div class="filters" id="filters"><button class="filter active" data-kind="Все">Все подарки</button><button class="filter" data-kind="Редкие">Редкие</button><button class="filter" data-kind="Популярные">Популярные</button><button class="filter" data-kind="Классика">Классика</button></div>
+<div class="meta"><span id="resultCount">Подарки</span><span>DEMO CATALOG</span></div>
+<section class="grid" id="grid" aria-live="polite"></section>
+</main>
+<footer><nav class="nav"><button class="active"><strong>▦</strong>Маркет</button><button id="orders"><strong>▤</strong>Заказы</button><button id="profile"><strong>♙</strong>Профиль</button><button id="saved"><strong>♡</strong>Избранное</button></nav></footer>
+<div class="toast" id="toast"></div>
+<script>
+const gifts=[
+{name:"Plush Pepe",id:"#01842",price:"—",emoji:"🐸",bg:"linear-gradient(135deg,#476b62,#263d4b)",kind:"Редкие"},
+{name:"Durov's Cap",id:"#09215",price:"—",emoji:"🧢",bg:"linear-gradient(135deg,#6861bd,#343a75)",kind:"Популярные"},
+{name:"Vintage Cigar",id:"#03108",price:"—",emoji:"🎁",bg:"linear-gradient(135deg,#b66a40,#663c37)",kind:"Классика"},
+{name:"Diamond Ring",id:"#10427",price:"—",emoji:"💍",bg:"linear-gradient(135deg,#398c9a,#254b75)",kind:"Редкие"},
+{name:"Berry Box",id:"#22516",price:"—",emoji:"🫐",bg:"linear-gradient(135deg,#8c4c9e,#4a376f)",kind:"Популярные"},
+{name:"Toy Bear",id:"#07531",price:"—",emoji:"🧸",bg:"linear-gradient(135deg,#b77b4d,#65453a)",kind:"Классика"},
+{name:"Magic Potion",id:"#16208",price:"—",emoji:"🧪",bg:"linear-gradient(135deg,#367f76,#274c61)",kind:"Редкие"},
+{name:"Golden Star",id:"#30119",price:"—",emoji:"🌟",bg:"linear-gradient(135deg,#b18a39,#71532b)",kind:"Популярные"}
+];
+let kind="Все",cart=0,ascending=false;
+const grid=document.querySelector("#grid"),search=document.querySelector("#search");
+function render(){let q=search.value.trim().toLowerCase();let list=gifts.filter(g=>(kind==="Все"||g.kind===kind)&&(g.name.toLowerCase().includes(q)||g.id.includes(q)));if(ascending)list=[...list].reverse();document.querySelector("#resultCount").textContent="Найдено: "+list.length;grid.innerHTML=list.length?list.map(g=>`<article class="card"><div class="art" style="background:${g.bg}"><span class="owned">COLLECTIBLE</span><span class="gift">${g.emoji}</span></div><div class="details"><div class="name">${g.name}</div><div class="serial">${g.id}</div><div class="bottom"><div class="price">— <span class="unit">DEMO</span></div><button class="add" aria-label="Добавить ${g.name}" data-add="${g.name}">＋</button></div></div></article>`).join(""):'<div class="empty">Ничего не найдено. Попробуй изменить запрос.</div>';}
+document.querySelector("#filters").addEventListener("click",e=>{let b=e.target.closest("button[data-kind]");if(!b)return;kind=b.dataset.kind;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+search.addEventListener("input",render);document.querySelector("#sort").onclick=()=>{ascending=!ascending;document.querySelector("#sort").textContent=ascending?"↕ Сначала старые":"↕ Сначала новые";render()};
+function toast(s){let t=document.querySelector("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+grid.addEventListener("click",e=>{let b=e.target.closest("[data-add]");if(!b)return;cart++;document.querySelector("#cartCount").textContent=cart;toast("Добавлено в демо-корзину: "+b.dataset.add)});
+document.querySelector("#cartTop").onclick=()=>toast("В демо-корзине: "+cart+" поз.");
+["orders","profile","saved"].forEach(id=>document.querySelector("#"+id).onclick=()=>toast("Раздел «"+({orders:"Заказы",profile:"Профиль",saved:"Избранное"}[id])+"» появится в следующей версии"));
+render();
+</script>
+</body></html>
